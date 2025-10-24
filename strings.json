@@ -1,0 +1,35 @@
+{
+  "click_success": "👆 Вы сделали {normal_name}! Всего: {count}",
+  "click_cooldown": "⏳ Подождите перед следующим {normal_name}!",
+  "superclick_cooldown": "⏳ {super_name} пока в откате!",
+  "superclick_success": "💥 {super_name} успешен! Всего: {count}",
+  "superclick_fail": "❌ {super_name} не удался, но вы получили +1 {exp_name}.",
+  "timeleft_click": "⏳ До следующего {normal_name}: {time}",
+  "timeleft_super": "⏳ До следующего {super_name}: {time}",
+
+  "invite_message": "📢 Вас позвали сделать {normal_name}!",
+  "invite_accept": "✅ Принять",
+  "invite_decline": "❌ Отказаться",
+  "invite_expired": "⌛ Время приглашения истекло.",
+  "invite_click": "👆 Вы приняли приглашение и сделали {normal_name}!",
+  "invite_superclick": "💥 Вам повезло! Вы сделали {super_name}!",
+  "invite_declined_toast": "🚫 Вы отказались",
+  "invite_declined_text": "Вы отказались.",
+
+  "top_header": "🏆 Топ игроков по {type}:",
+  "top_entry": "{index}. {name} — {count}",
+  "top_empty": "Пока никто не играл.",
+
+  "profile_header": "👤 Профиль {user}\n\n🥭 {normal_name}: {normal}\n🎈 {fast_name}: {fast}\n🍉 {super_name}: {super}\n✨ {exp_name}: {exp}",
+
+  "invest_usage": "⛔ Укажите верный формат: /invest <кол-во> <часы>",
+  "invest_hours_range": "⛔ Срок должен быть от {min_h} до {max_h} часов.",
+  "invest_not_enough": "⛔ Недостаточно {normal_name} для инвестиций.",
+  "invest_created": "💰 {name}, вы вложили {amount} {normal_name} на {hours} ч!",
+  "invest_status_empty": "⛔ У вас нет активных инвестиций!",
+  "invest_status_header": "📊 Ваши активные инвестиции:",
+  "invest_status_line": "{index}. {amount} {normal_name} — осталось {time}",
+
+  "invest_finished_fail": "💣 {name}, инвестиция на {amount} {normal_name} прогорела.",
+  "invest_finished_success": "💰 {name}, вы заработали {profit} {normal_name}! (x{multiplier})"
+}

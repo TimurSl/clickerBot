@@ -92,4 +92,4 @@ async def investments_watcher(bot: Bot):
             except Exception:
                 pass
 
-        await asyncio.sleep(300)  # проверка каждые 5 минут
+        await asyncio.sleep(300)

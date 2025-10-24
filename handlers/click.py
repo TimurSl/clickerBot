@@ -14,7 +14,7 @@ from utils.media import send_click_image
 
 router = Router(name="clicker")
 
-@router.message(Command("click"))
+@router.message(Command("ebatmomera"))
 async def click_cmd(msg: Message):
     if msg.chat.type in {"group", "supergroup"}:
         add_chat(msg.chat.id)
@@ -30,11 +30,11 @@ async def click_cmd(msg: Message):
     clicks, _, _, _ = get_counts(uid)
     await send_click_image(
         msg,
-        caption=f"кликнул! Всего: {clicks}",
+        caption=f"ВЫЕБАЛ МОМЕРА!💖🤤 Всего: {clicks}",
         image_name="clicked.jpg"
     )
 
-@router.message(Command("superclick"))
+@router.message(Command("ebatmomerabistro"))
 async def superclick_cmd(msg: Message):
     if msg.chat.type in {"group", "supergroup"}:
         add_chat(msg.chat.id)
@@ -51,7 +51,7 @@ async def superclick_cmd(msg: Message):
         _, _, s, _ = get_counts(uid)
         await send_click_image(
             msg,
-            caption=f"суперкликнул! Всего: {s}",
+            caption=f"БЫСТРО ВЫЕБАЛ МОМЕРА!💖🤤 Всего: {s}",
             image_name="superclick.jpg"
         )
     else:

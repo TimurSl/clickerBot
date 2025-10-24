@@ -1,10 +1,14 @@
 ﻿import os
-from aiogram.types import FSInputFile, Message
+from aiogram.types import FSInputFile, Message, User
 
 from utils.formatting import format_user_link
 
-async def send_click_image(msg: Message, caption: str, image_name: str):
-    user_text = format_user_link(msg.from_user)
+async def send_click_image(msg: Message, caption: str, image_name: str, user: User = None):
+    if user:
+        user_text = format_user_link(user)
+    else:
+        user_text = format_user_link(msg.from_user)
+
     full_caption = f"{user_text} {caption}"
 
     path = os.path.join("assets", image_name)

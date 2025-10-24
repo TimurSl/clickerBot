@@ -52,15 +52,17 @@ async def accept_invite(callback: CallbackQuery):
         inc_superclick(uid, 1)
         await send_click_image(
             callback.message,
-            caption="сделал суперклик!",
-            image_name="superclick.jpg"
+            caption= "ВЫЕБАЛ МОМЕРА БЫСТРО! 💖🤤💖🤤",
+            image_name="superclick.jpg",
+            user=callback.from_user
         )
     else:
         inc_click(uid, 1)
         await send_click_image(
             callback.message,
-            caption="кликнул!",
-            image_name="click.jpg"
+            caption="ВЫЕБАЛ МОМЕРА! 💖🤤",
+            image_name="clicked.jpg",
+            user=callback.from_user
         )
     await callback.answer()
 

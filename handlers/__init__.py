@@ -1,3 +1,3 @@
-﻿# handlers/__init__.py
-from . import click, invite, invest, profile, autosave
-__all__ = ["click", "invite", "invest", "profile", "autosave"]
+from . import autosave, click, invest, invite, profile, top
+
+__all__ = ["autosave", "click", "invest", "invite", "profile", "top"]

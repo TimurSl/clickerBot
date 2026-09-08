@@ -6,6 +6,7 @@
   "superclick_fail": "❌ ЕБАТЬ МОМЕРА БИСТРО - ЭТО НЕВЕРОЯТНО ПРИЯТНО\n НО У ТЕБЯ НЕ ПОЛУЧИЛОСЬ ЕГО ВЫЕБАТЬ ПОТОМУ ЧТО ТЫ СЛИШКОМ МЕДЛИШЬ!\nГАНДОН БЛЯ\nНЕ БУДЕТ ТЕБЕ БЫСТРОГО МОМЕРА",
   "timeleft_click": "⏳ ДО СЛЕДУЮЩЕГО ВЫЕБАТЬ МОМЕРА {time}",
   "timeleft_super": "⏳ ДО СЛЕДУЮЩЕГО ВЫЕБАТЬ МОМЕРА БЫСТРО {time}",
+  "timeleft_sosatel": "⏳ ДО СЛЕДУЮЩЕГО СОСАТЬ МОМЕРА {time}",
 
   "invite_message": "📢 ВАС ПОЗВАЛИ ЕБАТЬ МОМЕРА",
   "invite_accept": "✅ ПРИНЯТЬ",
@@ -16,13 +17,14 @@
   "invite_declined_toast": "ИДИ НАХУЙ ДОЛБОЕБ",
   "invite_declined_text": "Вы отказались.",
 
-  "top_header": "🏆 Топ ЕБАТЕЛЕЙ МОМЕРА: \n\n",
+  "top_header": "🏆 Топ {type}: \n\n",
   "top_entry": "{index}. {name} — {count}",
   "top_empty": "Пока никто не играл.",
 
-  "profile_header": "👤 Профиль {user}\n\n🥭 {normal_name}: {normal}\n🎈 {fast_name}: {fast}\n🍉 {super_name}: {super}\n✨ {exp_name}: {exp}",
+  "profile_header": "👤 Профиль {user}\n\n🥭 ВЫЕБАННЫХ МОМЕРОВ: {normal}\n🎈 БЫСТРО ВЫЕБАННЫХ МОМЕРОВ: {fast}\n🍉 БЫСТРО ВЫЕБАННЫХ МОМЕРОВ but cooler: {super}\n🥤 ОТСОСОВ МОМЕРУ: {sosatel}\n✨ {exp_name}: {exp}",
 
   "invest_usage": "⛔ Укажите верный формат: /invest количество часы",
+  "invest_positive_amount": "⛔ Количество для инвестиции должно быть больше нуля.",
   "invest_hours_range": "⛔ Срок должен быть от {min_h} до {max_h} часов.",
   "invest_not_enough": "⛔ Недостаточно {normal_name} для инвестиций.",
   "invest_created": "💰 {name}, вы вложили {amount} {normal_name} на {hours} ч!",

@@ -1,4 +1,4 @@
-﻿from html import escape
+from html import escape
 
 from aiogram.types import User
 

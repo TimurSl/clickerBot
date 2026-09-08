@@ -1,71 +1,97 @@
-﻿import random, asyncio
-from aiogram import Router, Bot, F
+import asyncio
+import random
+
+from aiogram import Bot, F, Router
 from aiogram.types import CallbackQuery, InlineKeyboardButton
 from aiogram.utils.keyboard import InlineKeyboardBuilder
-from config import INVITE_INTERVAL, INVITE_TIMEOUT, INVITE_SUPERCLICK_CHANCE
-from database import add_chat, get_all_chats, touch_user, inc_click, inc_superclick, inc_exp
-from basic_utils import STR, format_with_names
+
+from basic_utils import STR
+from config import (
+    INVITE_INTERVAL,
+    INVITE_SUPERCLICK_CHANCE,
+    INVITE_TIMEOUT,
+)
+from database import (
+    get_all_chats,
+    inc_click,
+    inc_exp,
+    inc_superclick,
+    touch_user,
+)
 from utils.media import send_click_image
+
 
 router = Router(name="invite")
 
-# active_invites: chat_id -> True (приглашение активно)
-active_invites = {}
 
-async def invite_task(bot: Bot):
+active_invites: dict[int, bool] = {}
+
+
+async def invite_task(bot: Bot) -> None:
     while True:
         await asyncio.sleep(INVITE_INTERVAL)
         chats = get_all_chats()
         for chat_id in chats:
             builder = InlineKeyboardBuilder()
             builder.row(
-                InlineKeyboardButton(text=STR("invite_accept"), callback_data=f"accept"),
-                InlineKeyboardButton(text=STR("invite_decline"), callback_data=f"decline")
+                InlineKeyboardButton(
+                    text=STR("invite_accept"), callback_data="accept"
+                ),
+                InlineKeyboardButton(
+                    text=STR("invite_decline"), callback_data="decline"
+                ),
             )
             active_invites[chat_id] = True
             try:
-                await bot.send_message(chat_id, format_with_names(STR("invite_message")), reply_markup=builder.as_markup())
+                await bot.send_message(
+                    chat_id,
+                    STR("invite_message"),
+                    reply_markup=builder.as_markup(),
+                )
             except Exception:
-                # чат мог быть удалён/бот удалён
+                # The chat may have been deleted or the bot removed.
                 active_invites.pop(chat_id, None)
                 continue
 
-        # окно активности
+        # Active invites expire after a short window.
         await asyncio.sleep(INVITE_TIMEOUT)
         for chat_id in list(active_invites.keys()):
             active_invites.pop(chat_id, None)
 
+
 @router.callback_query(F.data == "accept")
-async def accept_invite(callback: CallbackQuery):
+async def accept_invite(callback: CallbackQuery) -> None:
     chat_id = callback.message.chat.id
     if not active_invites.get(chat_id):
-        return await callback.answer(STR("invite_expired"), show_alert=True)
+        await callback.answer(STR("invite_expired"), show_alert=True)
+        return
 
-    # только первое нажатие от любого пользователя — закрывает приглашение
+    # The first user to accept closes the invite.
     active_invites.pop(chat_id, None)
 
-    uid, name = callback.from_user.id, callback.from_user.full_name
-    touch_user(uid, name, chat_id)
-    inc_exp(uid, 1)
+    user = callback.from_user
+    touch_user(user.id, user.full_name, chat_id)
+    inc_exp(user.id)
 
     if random.random() <= INVITE_SUPERCLICK_CHANCE:
-        inc_superclick(uid, 1)
+        inc_superclick(user.id)
         await send_click_image(
             callback.message,
-            caption= "ВЫЕБАЛ МОМЕРА БЫСТРО! 💖🤤💖🤤",
+            caption="ВЫЕБАЛ МОМЕРА БЫСТРО! 💖🤤💖🤤",
             image_name="superclick.jpg",
-            user=callback.from_user
+            user=user,
         )
     else:
-        inc_click(uid, 1)
+        inc_click(user.id)
         await send_click_image(
             callback.message,
             caption="ВЫЕБАЛ МОМЕРА! 💖🤤",
             image_name="clicked.jpg",
-            user=callback.from_user
+            user=user,
         )
     await callback.answer()
 
+
 @router.callback_query(F.data == "decline")
-async def decline_invite(callback: CallbackQuery):
+async def decline_invite(callback: CallbackQuery) -> None:
     await callback.answer(STR("invite_declined_toast"), show_alert=True)
